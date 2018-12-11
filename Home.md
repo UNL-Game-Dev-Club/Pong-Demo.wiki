@@ -14,4 +14,4 @@ Please visit the [prerequisites page](https://github.com/UNL-Game-Dev-Club/Pong-
 
 Once you've installed all of the prerequisite software, run Unity and start a new project. You should see a screen such as the one below:
 
-## ![Unity Create Project Window](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateProject.png)
+<img src="http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateProject.png" style="width:10px">
