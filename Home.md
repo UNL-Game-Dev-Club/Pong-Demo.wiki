@@ -14,7 +14,7 @@ Please visit the [prerequisites page](https://github.com/UNL-Game-Dev-Club/Pong-
 
 Once you've installed all of the prerequisite software, run Unity and start a new project. You should see a screen such as the one below:
 
-![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateProject.png?)
+![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateProject.png???)
 
 # Basic Controls and Elements
 
@@ -22,7 +22,7 @@ This section will walk you through a few basic elements of Unity and the basic U
 
 ## Unity Editor
 
-![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/SceneView.png?)
+![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/SceneView.png)
 
 The basic default view shows the **Hierarchy** to the left, **Inspector** to the right, **Project** and **Console** at the bottom, and your **Scene** and **Game** windows in the center. These windows can be rearranged in any order and anchored to any edge, but this is the typical default view. By default, an empty scene will simply contain one **Main Camera** object and one **Directional Light** object.
 
@@ -46,7 +46,7 @@ For this demo, let's leave our scene in 2D view, but we can swap to 3D view at s
 
 Create a new cube object in the scene. When it appears, it should be selected and the Inspector should show it's values.
 
-![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateCube.png?)
+![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateCube.png??)
 
 Lets make this cube our paddle. Let's first start by renaming the cube to "LeftPaddle". You can rename an object a few different ways:
 
