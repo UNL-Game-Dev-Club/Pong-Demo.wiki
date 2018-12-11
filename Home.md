@@ -14,7 +14,7 @@ Please visit the [prerequisites page](https://github.com/UNL-Game-Dev-Club/Pong-
 
 Once you've installed all of the prerequisite software, run Unity and start a new project. You should see a screen such as the one below:
 
-<img src="http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateProject.png" style="width:10px">
+![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateProject.png?)
 
 # Basic Controls and Elements
 
@@ -22,7 +22,7 @@ This section will walk you through a few basic elements of Unity and the basic U
 
 ## Unity Editor
 
-<img src="http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/SceneView.png" style="width:10px">
+![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/SceneView.png?)
 
 The basic default view shows the **Hierarchy** to the left, **Inspector** to the right, **Project** and **Console** at the bottom, and your **Scene** and **Game** windows in the center. These windows can be rearranged in any order and anchored to any edge, but this is the typical default view. By default, an empty scene will simply contain one **Main Camera** object and one **Directional Light** object.
 
@@ -38,11 +38,15 @@ To create an object in the scene, there are several ways to do this:
 2. Click the GameObject tab at the top of the window and select the object you wish to create.
 3. Drag an existing object from the project window into the scene or Hierarchy to instantiate an object.
 
+It can be helpful for 2D or 2.5D (which is a 2D game with 3D objects/effects) game development to be done in 2D mode. Switch to 2D mode by simply clicking the "2D" button in your Scene window. It may also help to have your Camera in Orthographic view. Do this by selecting the Main Camera, go to Camera under the Inspector window, and click on the Projection option. The default is Orthographic in 2D games and Perspective in 3D games. However, it can be changed at will in either mode.
+
+For this demo, let's leave our scene in 2D view, but we can swap to 3D view at some parts to help manage layers.
+
 # Pong
 
 Create a new cube object in the scene. When it appears, it should be selected and the Inspector should show it's values.
 
-<img src="http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateCube.png" style="width:10px">
+![](http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateCube.png?)
 
 Lets make this cube our paddle. Let's first start by renaming the cube to "LeftPaddle". You can rename an object a few different ways:
 
