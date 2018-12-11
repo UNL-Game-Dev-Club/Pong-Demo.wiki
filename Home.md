@@ -36,4 +36,17 @@ To create an object in the scene, there are several ways to do this:
 
 1. Right click within the Hierarchy window and select the object you wish to create.
 2. Click the GameObject tab at the top of the window and select the object you wish to create.
-3. Drag an existing object from the project window into the scene or hierarchy to instantiate an object.
+3. Drag an existing object from the project window into the scene or Hierarchy to instantiate an object.
+
+# Pong
+
+Create a new cube object in the scene. When it appears, it should be selected and the Inspector should show it's values.
+
+<img src="http://people.cs.ksu.edu/~rclafferty/UnityTutorial/Pong/CreateCube.png" style="width:10px">
+
+Lets make this cube our paddle. Let's first start by renaming the cube to "LeftPaddle". You can rename an object a few different ways:
+
+1. Change the name at the top of the Inspector and press Enter.
+2. Right click on the object in the Hierarchy and click "Rename".
+
+Now, we want to recenter the and re-orient the object. Go to the Inspector and make sure that the Transform values say that the Position is at (0,0,0), the Rotation is at (0,0,0), and the Scale is at (1,1,1).
