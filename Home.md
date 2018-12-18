@@ -129,6 +129,8 @@ Since the only thing we have to worry about right now is moving the paddle, we w
 
 Well, what does this mean? We are checking if the user has pressed a button (or other form of input) that lines up with our Vertical axis. The vertical axis is already pre-defined in Unity, but you can verify this by going to Edit -> Project Settings -> Input. There, you'll see the list of axis entries (20 by default) and see which buttons map to which axis.
 
+**NOTE:** As of Unity 2018.3.0f2, the input settings have been changed to Edit -> Project Settings -> Input.
+
 For now, we will be using the default axis set, which maps W and Up Arrow as positive on the Vertical axis and S and Down Arrow as negative.
 
 Once we've stored the verticalInput variable, we need to check it to see if we need to move the player. There's three checks we need to make:
