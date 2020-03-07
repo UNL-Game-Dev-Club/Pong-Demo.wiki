@@ -111,7 +111,7 @@ The PlayerMovement script is defining actions and capturing input related to mov
 
 When the code opens, we will see an empty script that looks like the following:
 
-    ```csharp
+    ```cs
     using UnityEngine;
     public class PlayerMovement : MonoBehaviour {
 	    // Use this for initialization
