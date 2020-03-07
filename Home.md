@@ -1,4 +1,4 @@
-``# Pong Demo Wiki
+# Pong Demo Wiki
 
 This wiki is designed to help new incoming club members walk through the basics of creating a Unity game by using Pong as an example game.
 
