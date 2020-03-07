@@ -1,4 +1,4 @@
-# Pong Demo Wiki
+``# Pong Demo Wiki
 
 This wiki is designed to help new incoming club members walk through the basics of creating a Unity game by using Pong as an example game.
 
@@ -111,7 +111,6 @@ The PlayerMovement script is defining actions and capturing input related to mov
 
 When the code opens, we will see an empty script that looks like the following:
 
-    ```cs
     using UnityEngine;
     public class PlayerMovement : MonoBehaviour {
 	    // Use this for initialization
@@ -122,7 +121,7 @@ When the code opens, we will see an empty script that looks like the following:
 	    void Update() {
 	     
 	    }
-    }```
+    }
 
 Since the only thing we have to worry about right now is moving the paddle, we will start with the Update method. We want to say if we are pressing down an up arrow, we want to move the paddle up. We will do this by checking the input from the user.
 
@@ -144,7 +143,6 @@ Once we've stored the verticalInput variable, we need to check it to see if we n
 
 Now, how do we use verticalInput to implement that?
 
-    ```c-sharp
 	if (verticalInput > 0.0f) {
 		// Move Up
 	}
@@ -153,7 +151,7 @@ Now, how do we use verticalInput to implement that?
 	}
 	else {
 		// Stay still
-	}```
+	}
 
 ### Dead Values
 
@@ -163,7 +161,6 @@ Will this work? Short answer: kind of. If you're familiar with floats, you'll kn
 
 With a dead value of 0.5f, the player will not accidentally be drifting. Therefore, we need to change the if statements to check against the dead value, not against 0.0f.
 
-    ```c-sharp
     using UnityEngine;
     public class PlayerMovement : MonoBehaviour {
 	    
@@ -186,11 +183,10 @@ With a dead value of 0.5f, the player will not accidentally be drifting. Therefo
 			    // Stay still
 		    }
 	    }
-    }```
+    }
 
 Is this right? Not quite. Negative input should be checked against a negative dead value. Therefore, it should look like this:
 
-    ```c-sharp
 	using UnityEngine;
 	public class PlayerMovement : MonoBehaviour {
 	    
@@ -213,7 +209,7 @@ Is this right? Not quite. Negative input should be checked against a negative de
 			    // Stay still
 		    }
 	    }
-    }```
+    }
 
 If you so choose, you can change 0 - deadValue to a negativeDeadValue declared up top, but it won't make much of a difference.
 
