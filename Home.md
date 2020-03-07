@@ -111,21 +111,25 @@ The PlayerMovement script is defining actions and capturing input related to mov
 
 When the code opens, we will see an empty script that looks like the following:
 
-    using UnityEngine;
-    public class PlayerMovement : MonoBehaviour {
-	    // Use this for initialization
-	    void Start() {
-	     
-	    }
-	    // Update is called once per frame
-	    void Update() {
-	     
-	    }
+```csharp
+using UnityEngine;
+public class PlayerMovement : MonoBehaviour {
+    // Use this for initialization
+    void Start() {
+
     }
+    // Update is called once per frame
+    void Update() {
+
+    }
+}
+```
 
 Since the only thing we have to worry about right now is moving the paddle, we will start with the Update method. We want to say if we are pressing down an up arrow, we want to move the paddle up. We will do this by checking the input from the user.
 
-    float verticalInput = Input.GetAxis("Vertical");
+```csharp
+float verticalInput = Input.GetAxis("Vertical");
+```
 
 Well, what does this mean? We are checking if the user has pressed a button (or other form of input) that lines up with our Vertical axis. The vertical axis is already pre-defined in Unity, but you can verify this by going to Edit -> Project Settings -> Input. There, you'll see the list of axis entries (20 by default) and see which buttons map to which axis.
 
@@ -143,73 +147,81 @@ Once we've stored the verticalInput variable, we need to check it to see if we n
 
 Now, how do we use verticalInput to implement that?
 
-	if (verticalInput > 0.0f) {
-		// Move Up
-	}
-	else if (verticalInput < 0.0f) {
-		// Move Down
-	}
-	else {
-		// Stay still
-	}
+```csharp
+if (verticalInput > 0.0f) {
+    // Move Up
+}
+else if (verticalInput < 0.0f) {
+    // Move Down
+}
+else {
+    // Stay still
+}
+```
 
 ### Dead Values
 
 Will this work? Short answer: kind of. If you're familiar with floats, you'll know there's never really such a thing as 0.0f exactly. This may cause your player to drift when you're not holding a button down. Another thing is that your keyboard or controller may be reading a 0.01f input or such, which could also cause your player to drift. Therefore, we need to set a dead value. **Dead values** are thresholds that limit input to prevent drifting or unintended input as stated before. This dead value can be set either in the code or in the Input settings that were mentioned before. For now, this tutorial will work with dead values in the code.
 
-	float deadValue = 0.5f;
+```csharp
+float deadValue = 0.5f;
+```
 
 With a dead value of 0.5f, the player will not accidentally be drifting. Therefore, we need to change the if statements to check against the dead value, not against 0.0f.
 
-    using UnityEngine;
-    public class PlayerMovement : MonoBehaviour {
-	    
-	    float deadValue;
-	    
-	    // Use this for initialization
-	    void Start() {
-		    deadValue = 0.5f;
-	    }
-	    // Update is called once per frame
-	    void Update() {
-		    float verticalInput = Input.GetAxis("Vertical");
-		    if (verticalInput > deadValue) {
-			    // Move Up
-		    }
-		    else if (verticalInput < deadValue) {
-			    // Move Down
-		    }
-		    else {
-			    // Stay still
-		    }
-	    }
+```csharp
+using UnityEngine;
+public class PlayerMovement : MonoBehaviour {
+
+    float deadValue;
+
+    // Use this for initialization
+    void Start() {
+        deadValue = 0.5f;
     }
+    // Update is called once per frame
+    void Update() {
+        float verticalInput = Input.GetAxis("Vertical");
+	if (verticalInput > deadValue) {
+	    // Move Up
+	}
+	else if (verticalInput < deadValue) {
+	    // Move Down
+	}
+	else {
+	    // Stay still
+	}
+    }
+}
+```
 
 Is this right? Not quite. Negative input should be checked against a negative dead value. Therefore, it should look like this:
 
-	using UnityEngine;
-	public class PlayerMovement : MonoBehaviour {
-	    
-	    float deadValue;
-	    
-	    // Use this for initialization
-	    void Start() {
-		    deadValue = 0.5f;
-	    }
-	    // Update is called once per frame
-	    void Update() {
-		    float verticalInput = Input.GetAxis("Vertical");
-		    if (verticalInput > deadValue) {
-			    // Move Up
-		    }
-		    else if (verticalInput < 0 - deadValue) {
-			    // Move Down
-		    }
-		    else {
-			    // Stay still
-		    }
-	    }
+```csharp
+    using UnityEngine;
+    public class PlayerMovement : MonoBehaviour {
+
+    float deadValue;
+
+    // Use this for initialization
+    void Start() {
+        deadValue = 0.5f;
     }
+    // Update is called once per frame
+    void Update() {
+        float verticalInput = Input.GetAxis("Vertical");
+        if (verticalInput > deadValue) {
+            // Move Up
+        }
+        else if (verticalInput < 0 - deadValue) {
+            // Move Down
+        }
+        else {
+    	    // Stay still
+        }
+    }
+}
+```
 
 If you so choose, you can change 0 - deadValue to a negativeDeadValue declared up top, but it won't make much of a difference.
 
@@ -217,58 +229,76 @@ If you so choose, you can change 0 - deadValue to a negativeDeadValue declared u
 
 We move up and down by using the Translate() function:
 
-	this.transform.Translate(...);
+```csharp
+this.transform.Translate(...);
+```
 
 We first need to tell it what direction and how far to translate. It takes in a Vector object, so we need to create one.
 
-	Vector2 translationVector = new Vector2();
+```csharp
+Vector2 translationVector = new Vector2();
+```
 
 How far are we moving in each direction? Well, we're simply moving up and down, which is the Y axis. Therefore, there is no movement in the X axis.
 
-	translationVector.x = 0.0f;
+```csharp
+translationVector.x = 0.0f;
+```
 
 How far in the Y axis are we going? Let's start with 0.5f.
 
-	float speed = 0.5f;
+```csharp
+float speed = 0.5f;
+```
 
 Let's treat the speed value here as a rate (meters per second). On every frame, we want to move the distance that would've been traveled if going at a constant 0.5 meter per second (m/s). To find that, we do the following:
 
-	translationVector.y = speed * Time.deltaTime;
+```csharp
+translationVector.y = speed * Time.deltaTime;
+```
 
 Now we call the Translate function:
 
-	this.transform.Translate(translationVector);
+```csharp
+this.transform.Translate(translationVector);
+```
 
 Another way to do this process is to call the translate function with a new Vector2 object in the parameter:
 
-	this.transform.Translate(new Vector2(0.0f, speed));
+```csharp
+this.transform.Translate(new Vector2(0.0f, speed));
+```
 	
 To move down, we use the negative values:
 
-	Vector2 translationVector = new Vector2();
-	translationVector.x = 0.0f;
-	translationVector.y = -1 * speed * Time.deltaTime;
-	this.transform.Translate(translationVector);
+```csharp
+Vector2 translationVector = new Vector2();
+translationVector.x = 0.0f;
+translationVector.y = -1 * speed * Time.deltaTime;
+this.transform.Translate(translationVector);
+```
 
 What do we do for staying still? Nothing. Don't put any code there:
 
-	if (verticalInput > deadValue) {
-		// Move Up
-		Vector2 translationVector = new Vector2();
-		translationVector.x = 0.0f;
-		translationVector.y = speed * Time.deltaTime;
-		this.transform.Translate(translationVector);
-	}
-	else if (verticalInput < 0 - deadValue) {
-		// Move Down
-		Vector2 translationVector = new Vector2();
-		translationVector.x = 0.0f;
-		translationVector.y = -1 * speed * Time.deltaTime;
-		this.transform.Translate(translationVector);
-	}
-	else {
-		// Stay still
-	}
+```csharp
+if (verticalInput > deadValue) {
+    // Move Up
+    Vector2 translationVector = new Vector2();
+    translationVector.x = 0.0f;
+    translationVector.y = speed * Time.deltaTime;
+    this.transform.Translate(translationVector);
+}
+else if (verticalInput < 0 - deadValue) {
+    // Move Down
+    Vector2 translationVector = new Vector2();
+    translationVector.x = 0.0f;
+    translationVector.y = -1 * speed * Time.deltaTime;
+    this.transform.Translate(translationVector);
+}
+else {
+    // Stay still
+}
+```
 
 Great! Now we have a player that moves up and down. The paddle is able to travel outside of the play space, but we will fix that later. For now, we need the ball to move back and forth horizontally (no vertical movement yet). How do we do this?
 
@@ -276,50 +306,60 @@ We need to create a BallMovement script and attach it to the Ball **prefab**. Th
 
 Again, we have our empty script. We need to have the Ball store a speed.
 
-	float speed = 5.0f;
+```csharp
+float speed = 5.0f;
+```
 
 Let's treat the speed value here as a rate (meters per second). On every frame, we want to move the distance that would've been traveled if going at a constant 5 meter per second (m/s). To find that, we do the following:
 
-	float distanceTraveled = speed * Time.deltaTime;
+```csharp
+float distanceTraveled = speed * Time.deltaTime;
+```
 
 Then we use the Translate function like we did for the Paddle object.
 
-	Vector2 translationVector = new Vector2();
-	translationVector.x = distanceTraveled;
-	translationVector.y = 0.0f;
-	this.transform.Translate(translationVector);
+```csharp
+Vector2 translationVector = new Vector2();
+translationVector.x = distanceTraveled;
+translationVector.y = 0.0f;
+this.transform.Translate(translationVector);
+```
 
 To change directions, we want to declare a method for that:
 
-	void ChangeHorizontalDirection() {
-		speed = -1 * speed;
-	}
+```csharp
+void ChangeHorizontalDirection() {
+    speed = -1 * speed;
+}
+```
 
 Finally, we have this code:
 
-	using UnityEngine;
-	public class BallMovement : MonoBehaviour {
+```csharp
+using UnityEngine;
+public class BallMovement : MonoBehaviour {
 		
-		float speed;
-		
-		// Use this for initialization
-		void Start() {
-			speed = 5.0f;
-		}
-		
-		// Update is called once per frame
-		void Update() {
-			float distanceTraveled = speed * Time.deltaTime;
-			Vector2 translationVector = new Vector2();
-			translationVector.x = distanceTraveled;
-			translationVector.y = 0.0f;
-		}
-		
-		// To be used when collision occurs
-		void ChangeHorizontalDirection() {
-			speed = -1 * speed;
-		}
-	}
+    float speed;
+
+    // Use this for initialization
+    void Start() {
+        speed = 5.0f;
+    }
+
+    // Update is called once per frame
+    void Update() {
+        float distanceTraveled = speed * Time.deltaTime;
+        Vector2 translationVector = new Vector2();
+        translationVector.x = distanceTraveled;
+        translationVector.y = 0.0f;
+    }
+
+    // To be used when collision occurs
+    void ChangeHorizontalDirection() {
+        speed = -1 * speed;
+    }
+}
+```
 
 When the Ball collides with a Paddle, we want the ball to change directions. If you were to try it right now, you'll see that the Ball will glide straight through the Paddle objects because we don't _actually_ have collision working right now. Let's fix that.
 
@@ -351,11 +391,13 @@ In Unity, go to the Ball prefab and add a component called Rigidbody (3D rigidbo
 
 After this, we need to add the bit of code to **BallMovement** to tell the Ball to flip directions:
 
-	private void OnCollisionEnter(Collision collision) {
-		if (collision.collider.name.Contains("Paddle")) {
-			ChangeDirections();
-		}
-	}
+```csharp
+private void OnCollisionEnter(Collision collision) {
+    if (collision.collider.name.Contains("Paddle")) {
+        ChangeDirections();
+    }
+}
+```
 
 Once all of this is done, we should be good to go. Our ball will go horizontally back and forth, while our main player paddle can move up and down. 
 
@@ -366,65 +408,75 @@ A Pong game is pretty boring if all the Ball is doing is going back and forth. T
 
 The Ball has to move at an angle somehow, right? Let's make it a random angle between 45 degrees upward and -45 degrees downward for now, with 0 being straight horizontal.
 
-	float verticalStep = Random.value;
+```csharp
+float verticalStep = Random.value;
+```
 
 This statement retrieves a random value between 0 (inclusive) and 1 (inclusive). This value can be used as the step in the vertical direction. This would cause the ball to travel (at most) 1 world unit in the X direction and 1 world unit in the Y direction, resulting in a Y = X type of line.
 
 Now, add that verticalStep line to the ChangeHorizontalDirection() method:
 
-	void ChangeHorizontalDirection() {
-		speed = -1 * speed;
-		verticalStep = Random.value;
-	}
+```csharp
+void ChangeHorizontalDirection() {
+    speed = -1 * speed;
+    verticalStep = Random.value;
+}
+```
 
 And make that affect the Y value in the translationVector:
 
-	translationVector.y = verticalStep;
+```csharp
+translationVector.y = verticalStep;
+```
 	
 Great, but what happens if it hits the roof? Well, let's create another ChangeHorizontalDirection() method, but this time it will change the vertical step direction.
 
-	void ChangeVerticalStepDirection() {
-		verticalStep = -1 * verticalStep;
-	}
+```csharp
+void ChangeVerticalStepDirection() {
+    verticalStep = -1 * verticalStep;
+}
+```
 
 The resulting code should be as follows:
 
-	using UnityEngine;
-	public class BallMovement : MonoBehaviour {
-		
-		float speed;
-		float verticalStep;
-		
-		// Use this for initialization
-		void Start() {
-			speed = 1.0f;
-			verticalStep = 0.0f;
-		}
-		
-		// Update is called once per frame
-		void Update() {
-			float distanceTraveled = speed * Time.deltaTime;
-			Vector2 translationVector = new Vector2();
-			translationVector.x = distanceTraveled;
-			translationVector.y = 0.0f;
-		}
-		
-		// To be used when collision occurs
-		void ChangeHorizontalDirection() {
-			speed = -1 * speed;
-			verticalStep = Random.value;
-		}
-		
-		private void OnCollisionEnter(Collision collision) {
-			if (collision.collider.name.Contains("Paddle")) {
-				ChangeDirections();
-			}
-		}
-		
-		void ChangeVerticalStepDirection() {
-			verticalStep = -1 * verticalStep;
-		}
-	}
+```csharp
+using UnityEngine;
+public class BallMovement : MonoBehaviour {
+
+    float speed;
+    float verticalStep;
+
+    // Use this for initialization
+    void Start() {
+        speed = 1.0f;
+        verticalStep = 0.0f;
+    }
+
+    // Update is called once per frame
+    void Update() {
+        float distanceTraveled = speed * Time.deltaTime;
+        Vector2 translationVector = new Vector2();
+        translationVector.x = distanceTraveled;
+        translationVector.y = 0.0f;
+    }
+
+    // To be used when collision occurs
+    void ChangeHorizontalDirection() {
+        speed = -1 * speed;
+        verticalStep = Random.value;
+    }
+
+    private void OnCollisionEnter(Collision collision) {
+        if (collision.collider.name.Contains("Paddle")) {
+            ChangeDirections();
+        }
+    }
+
+    void ChangeVerticalStepDirection() {
+        verticalStep = -1 * verticalStep;
+    }
+}
+```
 
 ## Boundary Collision
 
@@ -446,14 +498,16 @@ After this, we will want two Wall objects in the scene: one for the floor and on
 
 Now, add the following bit to BallMovement.cs :
 
-	private void OnCollisionEnter(Collision collision) {
-		if (collision.collider.name.Contains("Paddle")) {
-			ChangeHorizontalDirection();
-		}
-		else if (collision.collider.name.Contains("Wall")) {
-			ChangeVerticalStepDirection();
-		}
-	}
+```csharp
+private void OnCollisionEnter(Collision collision) {
+    if (collision.collider.name.Contains("Paddle")) {
+        ChangeHorizontalDirection();
+    }
+    else if (collision.collider.name.Contains("Wall")) {
+        ChangeVerticalStepDirection();
+    }
+}
+```
 
 Now, collisions should work. Hooray!
 
